@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450" y="25" text-anchor="middle" font-family="Arial" font-size="18">Cobertura presupuestada voraz: tiempo vs. N</text>
+<line x1="85" y1="445" x2="865" y2="445" stroke="black"/>
+<line x1="85" y1="40" x2="85" y2="445" stroke="black"/>
+<polyline points="109.4,444.6 133.8,443.4 182.5,438.7 280.0,419.7 475.0,343.8 865.0,40.0" fill="none" stroke="#dc7c00" stroke-width="3" stroke-dasharray="8 5"/>
+<polyline points="109.4,444.6 133.8,444.1 182.5,439.7 280.0,412.6 475.0,360.0 865.0,235.7" fill="none" stroke="#1769aa" stroke-width="3"/>
+<circle cx="109.4" cy="444.6" r="5" fill="#1769aa"/>
+<text x="109.4" y="467" text-anchor="middle" font-family="Arial" font-size="12">20</text>
+<circle cx="133.8" cy="444.1" r="5" fill="#1769aa"/>
+<text x="133.8" y="467" text-anchor="middle" font-family="Arial" font-size="12">40</text>
+<circle cx="182.5" cy="439.7" r="5" fill="#1769aa"/>
+<text x="182.5" y="467" text-anchor="middle" font-family="Arial" font-size="12">80</text>
+<circle cx="280.0" cy="412.6" r="5" fill="#1769aa"/>
+<text x="280.0" y="467" text-anchor="middle" font-family="Arial" font-size="12">160</text>
+<circle cx="475.0" cy="360.0" r="5" fill="#1769aa"/>
+<text x="475.0" y="467" text-anchor="middle" font-family="Arial" font-size="12">320</text>
+<circle cx="865.0" cy="235.7" r="5" fill="#1769aa"/>
+<text x="865.0" y="467" text-anchor="middle" font-family="Arial" font-size="12">640</text>
+<text x="450.0" y="502" text-anchor="middle" font-family="Arial" font-size="14">Número de nodos N</text>
+<text x="20" y="260.0" text-anchor="middle" transform="rotate(-90 20 260.0)" font-family="Arial" font-size="14">Tiempo (ms)</text>
+<line x1="570" y1="48" x2="610" y2="48" stroke="#1769aa" stroke-width="3"/>
+<text x="618" y="53" font-family="Arial" font-size="13">Medido (mediana)</text>
+<line x1="570" y1="70" x2="610" y2="70" stroke="#dc7c00" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="618" y="75" font-family="Arial" font-size="13">Referencia O(N² + N L), escalada al primer punto</text>
+</svg>

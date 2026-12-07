@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560">
+<rect width="100%" height="100%" fill="white"/>
+<text x="490.0" y="28" text-anchor="middle" font-family="Arial" font-size="17">Reparto voraz: tiempo vs. nodos</text>
+<line x1="90" y1="445" x2="945" y2="445" stroke="black"/>
+<line x1="90" y1="55" x2="90" y2="445" stroke="black"/>
+<polyline points="90.0,419.6 117.6,417.5 172.7,410.2 283.1,392.6 503.7,357.6 945.0,290.3" fill="none" stroke="#1769aa" stroke-width="3"/>
+<polyline points="90.0,419.6 117.6,412.5 172.7,395.8 283.1,357.4 503.7,270.3 945.0,75.9" fill="none" stroke="#1769aa" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="90.0" cy="419.6" r="4" fill="#1769aa"/>
+<circle cx="117.6" cy="417.5" r="4" fill="#1769aa"/>
+<circle cx="172.7" cy="410.2" r="4" fill="#1769aa"/>
+<circle cx="283.1" cy="392.6" r="4" fill="#1769aa"/>
+<circle cx="503.7" cy="357.6" r="4" fill="#1769aa"/>
+<circle cx="945.0" cy="290.3" r="4" fill="#1769aa"/>
+<text x="90.0" y="467" text-anchor="middle" font-family="Arial" font-size="11">10</text>
+<text x="117.6" y="467" text-anchor="middle" font-family="Arial" font-size="11">20</text>
+<text x="172.7" y="467" text-anchor="middle" font-family="Arial" font-size="11">40</text>
+<text x="283.1" y="467" text-anchor="middle" font-family="Arial" font-size="11">80</text>
+<text x="503.7" y="467" text-anchor="middle" font-family="Arial" font-size="11">160</text>
+<text x="945.0" y="467" text-anchor="middle" font-family="Arial" font-size="11">320</text>
+<line x1="90" y1="492" x2="122" y2="492" stroke="#1769aa" stroke-width="3"/>
+<text x="130" y="496" font-family="Arial" font-size="12">Medido y referencia O(m + B log m)</text>
+<text x="490.0" y="548" text-anchor="middle" font-family="Arial" font-size="14">Cantidad de nodos m</text>
+<text x="20" y="280.0" text-anchor="middle" transform="rotate(-90 20 280.0)" font-family="Arial" font-size="14">Tiempo (ms)</text>
+</svg>

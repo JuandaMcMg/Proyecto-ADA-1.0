@@ -1,0 +1,218 @@
+{
+  "caso": "variante_3",
+  "supuesto_modelado": "Las fórmulas aditiva y de competencia no aparecen en los datos; se proponen y etiquetan en cada subresultado.",
+  "aditivo": {
+    "variante": "grafo aditivo",
+    "modelo_propuesto": "U(x)=sum_i u_i(x_i)+gamma*sum_(i,j) (h(x_i)+h(x_j)); equivalente a sum_i[u_i(x_i)+gamma*grado(i)*h(x_i)].",
+    "voraz": {
+      "asignacion": {
+        "N01": 0,
+        "N02": 1,
+        "N03": 1,
+        "N04": 1,
+        "N05": 2,
+        "N06": 0,
+        "N07": 1,
+        "N08": 1,
+        "N09": 1,
+        "N10": 0
+      },
+      "utilidad": 118.0,
+      "traza": [
+        {
+          "unidad": 1,
+          "nodo": "N05",
+          "ganancia_marginal": 20,
+          "asignado_al_nodo": 1
+        },
+        {
+          "unidad": 2,
+          "nodo": "N03",
+          "ganancia_marginal": 16,
+          "asignado_al_nodo": 1
+        },
+        {
+          "unidad": 3,
+          "nodo": "N07",
+          "ganancia_marginal": 15,
+          "asignado_al_nodo": 1
+        },
+        {
+          "unidad": 4,
+          "nodo": "N02",
+          "ganancia_marginal": 14,
+          "asignado_al_nodo": 1
+        },
+        {
+          "unidad": 5,
+          "nodo": "N08",
+          "ganancia_marginal": 14,
+          "asignado_al_nodo": 1
+        },
+        {
+          "unidad": 6,
+          "nodo": "N04",
+          "ganancia_marginal": 13,
+          "asignado_al_nodo": 1
+        },
+        {
+          "unidad": 7,
+          "nodo": "N05",
+          "ganancia_marginal": 13,
+          "asignado_al_nodo": 2
+        },
+        {
+          "unidad": 8,
+          "nodo": "N09",
+          "ganancia_marginal": 13,
+          "asignado_al_nodo": 1
+        }
+      ]
+    },
+    "optimo_dp": {
+      "asignacion": {
+        "N01": 0,
+        "N02": 1,
+        "N03": 1,
+        "N04": 1,
+        "N05": 2,
+        "N06": 0,
+        "N07": 1,
+        "N08": 1,
+        "N09": 1,
+        "N10": 0
+      },
+      "utilidad": 118.0,
+      "estados_dp_finales": 9
+    },
+    "razon_voraz_vs_optimo": 1.0,
+    "tiempo_voraz_segundos": 0.0001127,
+    "tiempo_dp_segundos": 0.0004233
+  },
+  "competencia": {
+    "variante": "grafo con competencia",
+    "modelo_propuesto": "U(x)=sum_i u_i(x_i)-gamma*sum_(i,j) u_i(x_i)*u_j(x_j).",
+    "voraz": {
+      "asignacion": {
+        "N01": 0,
+        "N02": 0,
+        "N03": 0,
+        "N04": 0,
+        "N05": 0,
+        "N06": 0,
+        "N07": 0,
+        "N08": 0,
+        "N09": 0,
+        "N10": 2
+      },
+      "utilidad": 16,
+      "traza": [
+        {
+          "unidad": 1,
+          "nodo": "N10",
+          "ganancia_marginal_total": 12,
+          "asignacion_parcial": {
+            "N01": 0,
+            "N02": 0,
+            "N03": 0,
+            "N04": 0,
+            "N05": 0,
+            "N06": 0,
+            "N07": 0,
+            "N08": 0,
+            "N09": 0,
+            "N10": 1
+          }
+        },
+        {
+          "unidad": 2,
+          "nodo": "N10",
+          "ganancia_marginal_total": 4,
+          "asignacion_parcial": {
+            "N01": 0,
+            "N02": 0,
+            "N03": 0,
+            "N04": 0,
+            "N05": 0,
+            "N06": 0,
+            "N07": 0,
+            "N08": 0,
+            "N09": 0,
+            "N10": 2
+          }
+        }
+      ]
+    },
+    "heuristica_propuesta_busqueda_por_haz": {
+      "asignacion": {
+        "N01": 0,
+        "N02": 0,
+        "N03": 0,
+        "N04": 0,
+        "N05": 0,
+        "N06": 0,
+        "N07": 0,
+        "N08": 0,
+        "N09": 2,
+        "N10": 0
+      },
+      "utilidad": 18,
+      "traza": [
+        {
+          "unidad": 1,
+          "estado_mejor": {
+            "N01": 0,
+            "N02": 0,
+            "N03": 0,
+            "N04": 0,
+            "N05": 0,
+            "N06": 0,
+            "N07": 0,
+            "N08": 0,
+            "N09": 0,
+            "N10": 1
+          },
+          "utilidad": 12
+        },
+        {
+          "unidad": 2,
+          "estado_mejor": {
+            "N01": 0,
+            "N02": 0,
+            "N03": 0,
+            "N04": 0,
+            "N05": 0,
+            "N06": 0,
+            "N07": 0,
+            "N08": 0,
+            "N09": 2,
+            "N10": 0
+          },
+          "utilidad": 18
+        }
+      ],
+      "anchura_haz": 20
+    },
+    "heuristica_alcanza_optimo": true,
+    "optimo_exacto_referencia": {
+      "asignacion": {
+        "N01": 0,
+        "N02": 0,
+        "N03": 0,
+        "N04": 0,
+        "N05": 0,
+        "N06": 0,
+        "N07": 0,
+        "N08": 0,
+        "N09": 2,
+        "N10": 0
+      },
+      "utilidad": 18,
+      "asignaciones_factibles_evaluadas": 55
+    },
+    "voraz_alcanza_optimo": false,
+    "tiempo_voraz_segundos": 0.0003927,
+    "tiempo_heuristica_segundos": 0.0023152,
+    "tiempo_exacto_segundos": 0.0025219
+  }
+}

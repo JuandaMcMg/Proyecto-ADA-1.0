@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560">
+<rect width="100%" height="100%" fill="white"/>
+<text x="490.0" y="28" text-anchor="middle" font-family="Arial" font-size="17">Cobertura presupuestada: voraz y búsqueda exacta</text>
+<line x1="90" y1="445" x2="945" y2="445" stroke="black"/>
+<line x1="90" y1="55" x2="90" y2="445" stroke="black"/>
+<polyline points="90.0,424.1 280.0,416.5 470.0,403.1 660.0,374.7 850.0,369.9 945.0,359.2" fill="none" stroke="#1769aa" stroke-width="3"/>
+<polyline points="90.0,424.1 280.0,400.6 470.0,382.4 660.0,367.6 850.0,355.0 945.0,349.4" fill="none" stroke="#1769aa" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="90.0" cy="424.1" r="4" fill="#1769aa"/>
+<circle cx="280.0" cy="416.5" r="4" fill="#1769aa"/>
+<circle cx="470.0" cy="403.1" r="4" fill="#1769aa"/>
+<circle cx="660.0" cy="374.7" r="4" fill="#1769aa"/>
+<circle cx="850.0" cy="369.9" r="4" fill="#1769aa"/>
+<circle cx="945.0" cy="359.2" r="4" fill="#1769aa"/>
+<polyline points="90.0,367.7 280.0,316.2 470.0,251.3 660.0,177.4 850.0,116.9 945.0,85.6" fill="none" stroke="#c43c35" stroke-width="3"/>
+<polyline points="90.0,367.7 280.0,299.4 470.0,233.8 660.0,169.8 850.0,107.0 945.0,75.9" fill="none" stroke="#c43c35" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="90.0" cy="367.7" r="4" fill="#c43c35"/>
+<circle cx="280.0" cy="316.2" r="4" fill="#c43c35"/>
+<circle cx="470.0" cy="251.3" r="4" fill="#c43c35"/>
+<circle cx="660.0" cy="177.4" r="4" fill="#c43c35"/>
+<circle cx="850.0" cy="116.9" r="4" fill="#c43c35"/>
+<circle cx="945.0" cy="85.6" r="4" fill="#c43c35"/>
+<text x="90.0" y="467" text-anchor="middle" font-family="Arial" font-size="11">6</text>
+<text x="280.0" y="467" text-anchor="middle" font-family="Arial" font-size="11">8</text>
+<text x="470.0" y="467" text-anchor="middle" font-family="Arial" font-size="11">10</text>
+<text x="660.0" y="467" text-anchor="middle" font-family="Arial" font-size="11">12</text>
+<text x="850.0" y="467" text-anchor="middle" font-family="Arial" font-size="11">14</text>
+<text x="945.0" y="467" text-anchor="middle" font-family="Arial" font-size="11">15</text>
+<line x1="90" y1="492" x2="122" y2="492" stroke="#1769aa" stroke-width="3"/>
+<text x="130" y="496" font-family="Arial" font-size="12">Voraz medido / referencia O(N² + N L)</text>
+<line x1="520" y1="492" x2="552" y2="492" stroke="#c43c35" stroke-width="3"/>
+<text x="560" y="496" font-family="Arial" font-size="12">Exacto medido / referencia O(2^N L)</text>
+<text x="490.0" y="548" text-anchor="middle" font-family="Arial" font-size="14">Número de candidatos N</text>
+<text x="20" y="280.0" text-anchor="middle" transform="rotate(-90 20 280.0)" font-family="Arial" font-size="14">log10(tiempo en ms)</text>
+</svg>

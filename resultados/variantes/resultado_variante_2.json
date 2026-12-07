@@ -1,0 +1,1053 @@
+{
+  "caso": "variante_2",
+  "variante": "selección por cobertura y reparto con fallas por ronda",
+  "interpretacion_de_politicas": [
+    "En cada ronda se eligen hasta k nodos disponibles con voraz de cobertura máxima.",
+    "Se comparan dos políticas de reparto: ganancia marginal voraz y programación dinámica exacta.",
+    "También se comparan gasto uniforme floor(B/T) y gasto concentrado proporcional a T-t+1.",
+    "El presupuesto no gastado se transfiere íntegro a la siguiente ronda.",
+    "El límite de cada nodo es acumulado entre rondas.",
+    "Si fallas incluye q, se generan con semilla fija; si contiene por_ronda, se aplican exactamente."
+  ],
+  "politica_voraz": {
+    "politica": "voraz",
+    "rondas": [
+      {
+        "ronda": 1,
+        "nodos_fallidos": [
+          "N09",
+          "N10"
+        ],
+        "seleccion": [
+          "N01",
+          "N02",
+          "N03",
+          "N04"
+        ],
+        "traza_seleccion": [
+          {
+            "paso": 1,
+            "nodo": "N01",
+            "ganancia_marginal_cobertura": 9,
+            "cobertura_acumulada": 9,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 2,
+            "nodo": "N02",
+            "ganancia_marginal_cobertura": 8,
+            "cobertura_acumulada": 17,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 3,
+            "nodo": "N03",
+            "ganancia_marginal_cobertura": 7,
+            "cobertura_acumulada": 24,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 4,
+            "nodo": "N04",
+            "ganancia_marginal_cobertura": 6,
+            "cobertura_acumulada": 30,
+            "criterio": "cobertura"
+          }
+        ],
+        "asignacion": {
+          "N01": 1,
+          "N02": 1,
+          "N03": 1,
+          "N04": 1
+        },
+        "unidades_gastadas": 4,
+        "presupuesto_restante_transferido": 11,
+        "utilidad_de_nodos_activos": 30,
+        "utilidad_total_acumulada": 30,
+        "detalle_politica": [
+          {
+            "unidad": 1,
+            "nodo": "N01",
+            "ganancia_marginal": 9,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 2,
+            "nodo": "N02",
+            "ganancia_marginal": 8,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 3,
+            "nodo": "N03",
+            "ganancia_marginal": 7,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 4,
+            "nodo": "N04",
+            "ganancia_marginal": 6,
+            "asignado_acumulado": 1
+          }
+        ]
+      },
+      {
+        "ronda": 2,
+        "nodos_fallidos": [
+          "N01",
+          "N02",
+          "N03",
+          "N04",
+          "N10"
+        ],
+        "seleccion": [
+          "N05",
+          "N06",
+          "N07",
+          "N08"
+        ],
+        "traza_seleccion": [
+          {
+            "paso": 1,
+            "nodo": "N05",
+            "ganancia_marginal_cobertura": 5,
+            "cobertura_acumulada": 5,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 2,
+            "nodo": "N06",
+            "ganancia_marginal_cobertura": 4,
+            "cobertura_acumulada": 9,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 3,
+            "nodo": "N07",
+            "ganancia_marginal_cobertura": 3,
+            "cobertura_acumulada": 12,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 4,
+            "nodo": "N08",
+            "ganancia_marginal_cobertura": 2,
+            "cobertura_acumulada": 14,
+            "criterio": "cobertura"
+          }
+        ],
+        "asignacion": {
+          "N05": 3,
+          "N06": 3,
+          "N07": 3,
+          "N08": 2
+        },
+        "unidades_gastadas": 11,
+        "presupuesto_restante_transferido": 0,
+        "utilidad_de_nodos_activos": 220,
+        "utilidad_total_acumulada": 250,
+        "detalle_politica": [
+          {
+            "unidad": 1,
+            "nodo": "N05",
+            "ganancia_marginal": 27,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 2,
+            "nodo": "N06",
+            "ganancia_marginal": 26,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 3,
+            "nodo": "N07",
+            "ganancia_marginal": 25,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 4,
+            "nodo": "N08",
+            "ganancia_marginal": 24,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 5,
+            "nodo": "N05",
+            "ganancia_marginal": 22,
+            "asignado_acumulado": 2
+          },
+          {
+            "unidad": 6,
+            "nodo": "N06",
+            "ganancia_marginal": 19,
+            "asignado_acumulado": 2
+          },
+          {
+            "unidad": 7,
+            "nodo": "N07",
+            "ganancia_marginal": 18,
+            "asignado_acumulado": 2
+          },
+          {
+            "unidad": 8,
+            "nodo": "N08",
+            "ganancia_marginal": 17,
+            "asignado_acumulado": 2
+          },
+          {
+            "unidad": 9,
+            "nodo": "N05",
+            "ganancia_marginal": 15,
+            "asignado_acumulado": 3
+          },
+          {
+            "unidad": 10,
+            "nodo": "N06",
+            "ganancia_marginal": 14,
+            "asignado_acumulado": 3
+          },
+          {
+            "unidad": 11,
+            "nodo": "N07",
+            "ganancia_marginal": 13,
+            "asignado_acumulado": 3
+          }
+        ]
+      },
+      {
+        "ronda": 3,
+        "nodos_fallidos": [
+          "N01",
+          "N02",
+          "N03",
+          "N04"
+        ],
+        "seleccion": [
+          "N10",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "traza_seleccion": [
+          {
+            "paso": 1,
+            "nodo": "N10",
+            "ganancia_marginal_cobertura": 6,
+            "cobertura_acumulada": 6,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 2,
+            "nodo": "N05",
+            "ganancia_marginal_cobertura": 5,
+            "cobertura_acumulada": 11,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 3,
+            "nodo": "N06",
+            "ganancia_marginal_cobertura": 4,
+            "cobertura_acumulada": 15,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 4,
+            "nodo": "N07",
+            "ganancia_marginal_cobertura": 3,
+            "cobertura_acumulada": 18,
+            "criterio": "cobertura"
+          }
+        ],
+        "asignacion": {
+          "N10": 0
+        },
+        "unidades_gastadas": 0,
+        "presupuesto_restante_transferido": 0,
+        "utilidad_de_nodos_activos": 0,
+        "utilidad_total_acumulada": 250,
+        "detalle_politica": []
+      }
+    ],
+    "totales_finales_por_nodo": {
+      "N01": 1,
+      "N02": 1,
+      "N03": 1,
+      "N04": 1,
+      "N05": 3,
+      "N06": 3,
+      "N07": 3,
+      "N08": 2,
+      "N09": 0,
+      "N10": 0
+    },
+    "presupuesto_inicial": 15,
+    "presupuesto_no_gastado_final": 0
+  },
+  "politica_exacta_dp": {
+    "politica": "programacion_dinamica",
+    "rondas": [
+      {
+        "ronda": 1,
+        "nodos_fallidos": [
+          "N09",
+          "N10"
+        ],
+        "seleccion": [
+          "N01",
+          "N02",
+          "N03",
+          "N04"
+        ],
+        "traza_seleccion": [
+          {
+            "paso": 1,
+            "nodo": "N01",
+            "ganancia_marginal_cobertura": 9,
+            "cobertura_acumulada": 9,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 2,
+            "nodo": "N02",
+            "ganancia_marginal_cobertura": 8,
+            "cobertura_acumulada": 17,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 3,
+            "nodo": "N03",
+            "ganancia_marginal_cobertura": 7,
+            "cobertura_acumulada": 24,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 4,
+            "nodo": "N04",
+            "ganancia_marginal_cobertura": 6,
+            "cobertura_acumulada": 30,
+            "criterio": "cobertura"
+          }
+        ],
+        "asignacion": {
+          "N01": 1,
+          "N02": 1,
+          "N03": 1,
+          "N04": 1
+        },
+        "unidades_gastadas": 4,
+        "presupuesto_restante_transferido": 11,
+        "utilidad_de_nodos_activos": 30,
+        "utilidad_total_acumulada": 30,
+        "detalle_politica": {
+          "nodos_procesados": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "gasto_maximo_considerado": 15,
+          "estados_finales": 5,
+          "beneficio_incremental_optimo": 30
+        }
+      },
+      {
+        "ronda": 2,
+        "nodos_fallidos": [
+          "N01",
+          "N02",
+          "N03",
+          "N04",
+          "N10"
+        ],
+        "seleccion": [
+          "N05",
+          "N06",
+          "N07",
+          "N08"
+        ],
+        "traza_seleccion": [
+          {
+            "paso": 1,
+            "nodo": "N05",
+            "ganancia_marginal_cobertura": 5,
+            "cobertura_acumulada": 5,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 2,
+            "nodo": "N06",
+            "ganancia_marginal_cobertura": 4,
+            "cobertura_acumulada": 9,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 3,
+            "nodo": "N07",
+            "ganancia_marginal_cobertura": 3,
+            "cobertura_acumulada": 12,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 4,
+            "nodo": "N08",
+            "ganancia_marginal_cobertura": 2,
+            "cobertura_acumulada": 14,
+            "criterio": "cobertura"
+          }
+        ],
+        "asignacion": {
+          "N05": 3,
+          "N06": 3,
+          "N07": 3,
+          "N08": 2
+        },
+        "unidades_gastadas": 11,
+        "presupuesto_restante_transferido": 0,
+        "utilidad_de_nodos_activos": 220,
+        "utilidad_total_acumulada": 250,
+        "detalle_politica": {
+          "nodos_procesados": [
+            "N05",
+            "N06",
+            "N07",
+            "N08"
+          ],
+          "gasto_maximo_considerado": 11,
+          "estados_finales": 12,
+          "beneficio_incremental_optimo": 220
+        }
+      },
+      {
+        "ronda": 3,
+        "nodos_fallidos": [
+          "N01",
+          "N02",
+          "N03",
+          "N04"
+        ],
+        "seleccion": [
+          "N10",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "traza_seleccion": [
+          {
+            "paso": 1,
+            "nodo": "N10",
+            "ganancia_marginal_cobertura": 6,
+            "cobertura_acumulada": 6,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 2,
+            "nodo": "N05",
+            "ganancia_marginal_cobertura": 5,
+            "cobertura_acumulada": 11,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 3,
+            "nodo": "N06",
+            "ganancia_marginal_cobertura": 4,
+            "cobertura_acumulada": 15,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 4,
+            "nodo": "N07",
+            "ganancia_marginal_cobertura": 3,
+            "cobertura_acumulada": 18,
+            "criterio": "cobertura"
+          }
+        ],
+        "asignacion": {
+          "N10": 0
+        },
+        "unidades_gastadas": 0,
+        "presupuesto_restante_transferido": 0,
+        "utilidad_de_nodos_activos": 0,
+        "utilidad_total_acumulada": 250,
+        "detalle_politica": {
+          "nodos_procesados": [
+            "N10"
+          ],
+          "gasto_maximo_considerado": 0,
+          "estados_finales": 1,
+          "beneficio_incremental_optimo": 0
+        }
+      }
+    ],
+    "totales_finales_por_nodo": {
+      "N01": 1,
+      "N02": 1,
+      "N03": 1,
+      "N04": 1,
+      "N05": 3,
+      "N06": 3,
+      "N07": 3,
+      "N08": 2,
+      "N09": 0,
+      "N10": 0
+    },
+    "presupuesto_inicial": 15,
+    "presupuesto_no_gastado_final": 0
+  },
+  "politica_gasto_uniforme": {
+    "politica": "gasto_uniforme",
+    "rondas": [
+      {
+        "ronda": 1,
+        "nodos_fallidos": [
+          "N09",
+          "N10"
+        ],
+        "seleccion": [
+          "N01",
+          "N02",
+          "N03",
+          "N04"
+        ],
+        "traza_seleccion": [
+          {
+            "paso": 1,
+            "nodo": "N01",
+            "ganancia_marginal_cobertura": 9,
+            "cobertura_acumulada": 9,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 2,
+            "nodo": "N02",
+            "ganancia_marginal_cobertura": 8,
+            "cobertura_acumulada": 17,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 3,
+            "nodo": "N03",
+            "ganancia_marginal_cobertura": 7,
+            "cobertura_acumulada": 24,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 4,
+            "nodo": "N04",
+            "ganancia_marginal_cobertura": 6,
+            "cobertura_acumulada": 30,
+            "criterio": "cobertura"
+          }
+        ],
+        "asignacion": {
+          "N01": 1,
+          "N02": 1,
+          "N03": 1,
+          "N04": 1
+        },
+        "unidades_gastadas": 4,
+        "presupuesto_restante_transferido": 11,
+        "utilidad_de_nodos_activos": 30,
+        "utilidad_total_acumulada": 30,
+        "detalle_politica": [
+          {
+            "unidad": 1,
+            "nodo": "N01",
+            "ganancia_marginal": 9,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 2,
+            "nodo": "N02",
+            "ganancia_marginal": 8,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 3,
+            "nodo": "N03",
+            "ganancia_marginal": 7,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 4,
+            "nodo": "N04",
+            "ganancia_marginal": 6,
+            "asignado_acumulado": 1
+          }
+        ]
+      },
+      {
+        "ronda": 2,
+        "nodos_fallidos": [
+          "N01",
+          "N02",
+          "N03",
+          "N04",
+          "N10"
+        ],
+        "seleccion": [
+          "N05",
+          "N06",
+          "N07",
+          "N08"
+        ],
+        "traza_seleccion": [
+          {
+            "paso": 1,
+            "nodo": "N05",
+            "ganancia_marginal_cobertura": 5,
+            "cobertura_acumulada": 5,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 2,
+            "nodo": "N06",
+            "ganancia_marginal_cobertura": 4,
+            "cobertura_acumulada": 9,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 3,
+            "nodo": "N07",
+            "ganancia_marginal_cobertura": 3,
+            "cobertura_acumulada": 12,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 4,
+            "nodo": "N08",
+            "ganancia_marginal_cobertura": 2,
+            "cobertura_acumulada": 14,
+            "criterio": "cobertura"
+          }
+        ],
+        "asignacion": {
+          "N05": 2,
+          "N06": 1,
+          "N07": 1,
+          "N08": 1
+        },
+        "unidades_gastadas": 5,
+        "presupuesto_restante_transferido": 6,
+        "utilidad_de_nodos_activos": 124,
+        "utilidad_total_acumulada": 154,
+        "detalle_politica": [
+          {
+            "unidad": 1,
+            "nodo": "N05",
+            "ganancia_marginal": 27,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 2,
+            "nodo": "N06",
+            "ganancia_marginal": 26,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 3,
+            "nodo": "N07",
+            "ganancia_marginal": 25,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 4,
+            "nodo": "N08",
+            "ganancia_marginal": 24,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 5,
+            "nodo": "N05",
+            "ganancia_marginal": 22,
+            "asignado_acumulado": 2
+          }
+        ]
+      },
+      {
+        "ronda": 3,
+        "nodos_fallidos": [
+          "N01",
+          "N02",
+          "N03",
+          "N04"
+        ],
+        "seleccion": [
+          "N10",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "traza_seleccion": [
+          {
+            "paso": 1,
+            "nodo": "N10",
+            "ganancia_marginal_cobertura": 6,
+            "cobertura_acumulada": 6,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 2,
+            "nodo": "N05",
+            "ganancia_marginal_cobertura": 5,
+            "cobertura_acumulada": 11,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 3,
+            "nodo": "N06",
+            "ganancia_marginal_cobertura": 4,
+            "cobertura_acumulada": 15,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 4,
+            "nodo": "N07",
+            "ganancia_marginal_cobertura": 3,
+            "cobertura_acumulada": 18,
+            "criterio": "cobertura"
+          }
+        ],
+        "asignacion": {
+          "N10": 3,
+          "N05": 0,
+          "N06": 1,
+          "N07": 1
+        },
+        "unidades_gastadas": 5,
+        "presupuesto_restante_transferido": 1,
+        "utilidad_de_nodos_activos": 255,
+        "utilidad_total_acumulada": 309,
+        "detalle_politica": [
+          {
+            "unidad": 1,
+            "nodo": "N10",
+            "ganancia_marginal": 50,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 2,
+            "nodo": "N10",
+            "ganancia_marginal": 40,
+            "asignado_acumulado": 2
+          },
+          {
+            "unidad": 3,
+            "nodo": "N10",
+            "ganancia_marginal": 28,
+            "asignado_acumulado": 3
+          },
+          {
+            "unidad": 4,
+            "nodo": "N06",
+            "ganancia_marginal": 19,
+            "asignado_acumulado": 2
+          },
+          {
+            "unidad": 5,
+            "nodo": "N07",
+            "ganancia_marginal": 18,
+            "asignado_acumulado": 2
+          }
+        ]
+      }
+    ],
+    "totales_finales_por_nodo": {
+      "N01": 1,
+      "N02": 1,
+      "N03": 1,
+      "N04": 1,
+      "N05": 2,
+      "N06": 2,
+      "N07": 2,
+      "N08": 1,
+      "N09": 0,
+      "N10": 3
+    },
+    "presupuesto_inicial": 15,
+    "presupuesto_no_gastado_final": 1
+  },
+  "politica_gasto_concentrado": {
+    "politica": "gasto_concentrado",
+    "rondas": [
+      {
+        "ronda": 1,
+        "nodos_fallidos": [
+          "N09",
+          "N10"
+        ],
+        "seleccion": [
+          "N01",
+          "N02",
+          "N03",
+          "N04"
+        ],
+        "traza_seleccion": [
+          {
+            "paso": 1,
+            "nodo": "N01",
+            "ganancia_marginal_cobertura": 9,
+            "cobertura_acumulada": 9,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 2,
+            "nodo": "N02",
+            "ganancia_marginal_cobertura": 8,
+            "cobertura_acumulada": 17,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 3,
+            "nodo": "N03",
+            "ganancia_marginal_cobertura": 7,
+            "cobertura_acumulada": 24,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 4,
+            "nodo": "N04",
+            "ganancia_marginal_cobertura": 6,
+            "cobertura_acumulada": 30,
+            "criterio": "cobertura"
+          }
+        ],
+        "asignacion": {
+          "N01": 1,
+          "N02": 1,
+          "N03": 1,
+          "N04": 1
+        },
+        "unidades_gastadas": 4,
+        "presupuesto_restante_transferido": 11,
+        "utilidad_de_nodos_activos": 30,
+        "utilidad_total_acumulada": 30,
+        "detalle_politica": [
+          {
+            "unidad": 1,
+            "nodo": "N01",
+            "ganancia_marginal": 9,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 2,
+            "nodo": "N02",
+            "ganancia_marginal": 8,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 3,
+            "nodo": "N03",
+            "ganancia_marginal": 7,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 4,
+            "nodo": "N04",
+            "ganancia_marginal": 6,
+            "asignado_acumulado": 1
+          }
+        ]
+      },
+      {
+        "ronda": 2,
+        "nodos_fallidos": [
+          "N01",
+          "N02",
+          "N03",
+          "N04",
+          "N10"
+        ],
+        "seleccion": [
+          "N05",
+          "N06",
+          "N07",
+          "N08"
+        ],
+        "traza_seleccion": [
+          {
+            "paso": 1,
+            "nodo": "N05",
+            "ganancia_marginal_cobertura": 5,
+            "cobertura_acumulada": 5,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 2,
+            "nodo": "N06",
+            "ganancia_marginal_cobertura": 4,
+            "cobertura_acumulada": 9,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 3,
+            "nodo": "N07",
+            "ganancia_marginal_cobertura": 3,
+            "cobertura_acumulada": 12,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 4,
+            "nodo": "N08",
+            "ganancia_marginal_cobertura": 2,
+            "cobertura_acumulada": 14,
+            "criterio": "cobertura"
+          }
+        ],
+        "asignacion": {
+          "N05": 2,
+          "N06": 2,
+          "N07": 2,
+          "N08": 2
+        },
+        "unidades_gastadas": 8,
+        "presupuesto_restante_transferido": 3,
+        "utilidad_de_nodos_activos": 178,
+        "utilidad_total_acumulada": 208,
+        "detalle_politica": [
+          {
+            "unidad": 1,
+            "nodo": "N05",
+            "ganancia_marginal": 27,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 2,
+            "nodo": "N06",
+            "ganancia_marginal": 26,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 3,
+            "nodo": "N07",
+            "ganancia_marginal": 25,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 4,
+            "nodo": "N08",
+            "ganancia_marginal": 24,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 5,
+            "nodo": "N05",
+            "ganancia_marginal": 22,
+            "asignado_acumulado": 2
+          },
+          {
+            "unidad": 6,
+            "nodo": "N06",
+            "ganancia_marginal": 19,
+            "asignado_acumulado": 2
+          },
+          {
+            "unidad": 7,
+            "nodo": "N07",
+            "ganancia_marginal": 18,
+            "asignado_acumulado": 2
+          },
+          {
+            "unidad": 8,
+            "nodo": "N08",
+            "ganancia_marginal": 17,
+            "asignado_acumulado": 2
+          }
+        ]
+      },
+      {
+        "ronda": 3,
+        "nodos_fallidos": [
+          "N01",
+          "N02",
+          "N03",
+          "N04"
+        ],
+        "seleccion": [
+          "N10",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "traza_seleccion": [
+          {
+            "paso": 1,
+            "nodo": "N10",
+            "ganancia_marginal_cobertura": 6,
+            "cobertura_acumulada": 6,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 2,
+            "nodo": "N05",
+            "ganancia_marginal_cobertura": 5,
+            "cobertura_acumulada": 11,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 3,
+            "nodo": "N06",
+            "ganancia_marginal_cobertura": 4,
+            "cobertura_acumulada": 15,
+            "criterio": "cobertura"
+          },
+          {
+            "paso": 4,
+            "nodo": "N07",
+            "ganancia_marginal_cobertura": 3,
+            "cobertura_acumulada": 18,
+            "criterio": "cobertura"
+          }
+        ],
+        "asignacion": {
+          "N10": 3,
+          "N05": 0,
+          "N06": 0,
+          "N07": 0
+        },
+        "unidades_gastadas": 3,
+        "presupuesto_restante_transferido": 0,
+        "utilidad_de_nodos_activos": 255,
+        "utilidad_total_acumulada": 326,
+        "detalle_politica": [
+          {
+            "unidad": 1,
+            "nodo": "N10",
+            "ganancia_marginal": 50,
+            "asignado_acumulado": 1
+          },
+          {
+            "unidad": 2,
+            "nodo": "N10",
+            "ganancia_marginal": 40,
+            "asignado_acumulado": 2
+          },
+          {
+            "unidad": 3,
+            "nodo": "N10",
+            "ganancia_marginal": 28,
+            "asignado_acumulado": 3
+          }
+        ]
+      }
+    ],
+    "totales_finales_por_nodo": {
+      "N01": 1,
+      "N02": 1,
+      "N03": 1,
+      "N04": 1,
+      "N05": 2,
+      "N06": 2,
+      "N07": 2,
+      "N08": 2,
+      "N09": 0,
+      "N10": 3
+    },
+    "presupuesto_inicial": 15,
+    "presupuesto_no_gastado_final": 0
+  },
+  "tiempo_voraz_segundos": 0.000629,
+  "tiempo_dp_segundos": 0.0006492,
+  "tiempo_gasto_uniforme_segundos": 0.0005225,
+  "tiempo_gasto_concentrado_segundos": 0.0010113
+}
