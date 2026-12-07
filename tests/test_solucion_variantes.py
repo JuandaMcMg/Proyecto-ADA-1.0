@@ -3,8 +3,8 @@
 import unittest
 from pathlib import Path
 
-from src.red_g2 import resolver_instancia
-from src.solucion_variantes import (
+from red_g2 import resolver_instancia
+from solucion_variantes import (
     repartir_ronda_exacta,
     asignacion_competencia_por_haz,
     seleccion_cobertura_voraz,
@@ -13,24 +13,26 @@ from src.solucion_variantes import (
     resolver_archivo,
     resolver_variante_1,
     resolver_variante_2,
+    mejorar_asignacion_por_intercambio_vecinal,
 )
 
 
-ROOT = Path(__file__).resolve().parent.parent
-CASES = ROOT / "data"
-BASE_CASE = CASES / "entrada_G2_red_15_nodos.json"
+ROOT = Path(__file__).parent
+CASES = ROOT / "docs" / "g2"
+BASE_CASE = ROOT / "entrada_G2_red_15_nodos.json"
 
 
 class PruebasCasoOriginal(unittest.TestCase):
-    def test_seleccion_exacta_cumple_cupo_costo_y_reparto(self) -> None:
+    def test_ganancia_voraz_cupo_fijo(self) -> None:
         result = resolver_instancia(BASE_CASE)["resultado"]
+        selection = result["seleccion_cupo_fijo_sin_costos"]
 
-        self.assertEqual(len(result["nodos_seleccionados"]), 5)
-        self.assertLessEqual(
-            result["costo_participacion_del_grupo"],
-            result["limite_costo_por_ronda"],
+        self.assertGreaterEqual(
+            selection["razon_observada_vs_optimo"],
+            1 - 1 / 2.718281828459045,
         )
-        self.assertEqual(result["combinaciones_posibles"], 3003)
+        self.assertEqual(len(selection["voraz"]["traza_decisiones_voraces"]), 5)
+        self.assertEqual(len(result["traza_todos_los_grupos"]), 3003)
         self.assertEqual(
             sum(result["restricciones"].values()),
             4,
@@ -106,6 +108,29 @@ class PruebasVarianteUno(unittest.TestCase):
         self.assertFalse(
             result["traza_exhaustiva"]["bitacora_completa_incluida"]
         )
+
+    def test_instancia_de_cincuenta_nodos_omite_busqueda_exponencial(self) -> None:
+        data = {
+            "parametros": {"presupuesto_participacion_W": 10},
+            "nodos": [
+                {
+                    "id": f"N{index:02d}",
+                    "costo_participacion": 1,
+                    "cubre": [f"e{index:02d}"],
+                }
+                for index in range(50)
+            ],
+        }
+
+        result = resolver_variante_1(data)
+
+        self.assertIsNone(result["optimo_exacto_referencia"])
+        self.assertIsNone(result["razon_observada_vs_optimo"])
+        self.assertEqual(
+            result["traza_exhaustiva"]["subconjuntos_totales"],
+            1 << 50,
+        )
+        self.assertLessEqual(result["heuristica"]["costo"], 10)
 
 
 class PruebasVarianteDos(unittest.TestCase):
@@ -210,6 +235,34 @@ class PruebasVarianteDos(unittest.TestCase):
             0,
         )
 
+    def test_intercambio_de_participantes_mejora_cobertura_de_ronda(self) -> None:
+        conjuntos = [
+            {"id": "N00", "cubre": ["e0", "e2", "e4", "e5", "e6", "e9"]},
+            {"id": "N01", "cubre": ["e2", "e9", "e11"]},
+            {"id": "N02", "cubre": ["e1", "e5", "e7", "e9"]},
+            {"id": "N03", "cubre": ["e2", "e5", "e7", "e10", "e11"]},
+            {"id": "N04", "cubre": ["e6", "e7", "e8", "e10"]},
+            {"id": "N05", "cubre": ["e0", "e4", "e6", "e8"]},
+            {"id": "N06", "cubre": ["e0", "e2", "e4", "e5", "e6", "e8"]},
+        ]
+
+        result = seleccion_cobertura_voraz(
+            conjuntos,
+            {nodo["id"] for nodo in conjuntos},
+            cupo=3,
+            prior_allocations={},
+        )
+
+        self.assertEqual(result["cobertura"], 11)
+        self.assertTrue(
+            any(
+                paso.get("criterio") == "intercambio_local_mejora_estricta"
+                for paso in result["traza"]
+            )
+        )
+        self.assertGreater(result["intercambios_evaluados"], 0)
+        self.assertGreater(result["intercambios_aceptados"], 0)
+
 
 class PruebasVarianteTres(unittest.TestCase):
     def test_modelo_aditivo_es_optimo_con_voraz(self) -> None:
@@ -287,6 +340,24 @@ class PruebasVarianteTres(unittest.TestCase):
             result["heuristica_propuesta_busqueda_por_haz"]["utilidad"],
             9,
         )
+
+    def test_intercambio_de_unidad_vecinal_mejora_utilidad(self) -> None:
+        nodos = [
+            {"id": "A", "presupuesto_total_nodo": 2},
+            {"id": "B", "presupuesto_total_nodo": 2},
+        ]
+
+        result = mejorar_asignacion_por_intercambio_vecinal(
+            nodos,
+            [{"u": "A", "v": "B"}],
+            {"A": 1, "B": 0},
+            lambda asignacion: 2 * asignacion["A"] + 5 * asignacion["B"],
+        )
+
+        self.assertEqual(result["asignacion"], {"A": 0, "B": 1})
+        self.assertEqual(result["utilidad"], 5)
+        self.assertEqual(result["intercambios_realizados"], 1)
+        self.assertGreater(result["movimientos_factibles_evaluados"], 0)
 
 
 if __name__ == "__main__":

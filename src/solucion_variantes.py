@@ -13,10 +13,12 @@ import math
 import random
 import time
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Callable, Iterator
 
 
 MAX_EXACT_TRACE_NODES = 12
+MAX_EXACT_REFERENCE_NODES = 18
+MAX_EXACT_GRAPH_NODES = 18
 
 
 def cargar_json(ruta: Path) -> dict[str, Any]:
@@ -293,27 +295,44 @@ def resolver_variante_1(datos: dict[str, Any]) -> dict[str, Any]:
     approximate = cobertura_maxima_voraz(nodes, budget)
     approximate_seconds = time.perf_counter() - start
 
-    start = time.perf_counter()
-    include_trace = len(nodes) <= MAX_EXACT_TRACE_NODES
-    exact = cobertura_maxima_exacta(nodes, budget, include_trace=include_trace)
-    exact_seconds = time.perf_counter() - start
+    exact = None
+    exact_seconds = None
+    include_trace = False
+    if len(nodes) <= MAX_EXACT_REFERENCE_NODES:
+        start = time.perf_counter()
+        include_trace = len(nodes) <= MAX_EXACT_TRACE_NODES
+        exact = cobertura_maxima_exacta(
+            nodes, budget, include_trace=include_trace
+        )
+        exact_seconds = time.perf_counter() - start
 
-    optimum = exact["cobertura"]
-    ratio = approximate["cobertura"] / optimum if optimum else 1.0
+    optimum = exact["cobertura"] if exact is not None else None
+    ratio = (
+        approximate["cobertura"] / optimum
+        if optimum
+        else 1.0 if optimum == 0
+        else None
+    )
     return {
         "caso": datos.get("caso", "variante_1"),
         "variante": "cobertura máxima con presupuesto de participación",
         "presupuesto": budget,
         "heuristica": approximate,
         "optimo_exacto_referencia": exact,
-        "razon_observada_vs_optimo": round(ratio, 6),
+        "referencia_exacta_calculada": exact is not None,
+        "razon_observada_vs_optimo": round(ratio, 6) if ratio is not None else None,
         "cota_teorica_indicada": "(1 - 1/e) / 2 ≈ 0.316 para voraz por densidad y mejor singleton",
         "tiempo_voraz_segundos": round(approximate_seconds, 9),
-        "tiempo_exacto_segundos": round(exact_seconds, 9),
+        "tiempo_exacto_segundos": (
+            round(exact_seconds, 9) if exact_seconds is not None else None
+        ),
         "traza_exhaustiva": {
-            "subconjuntos_totales": exact["subconjuntos_totales"],
-            "subconjuntos_factibles": exact["subconjuntos_factibles"],
+            "subconjuntos_totales": 1 << len(nodes),
+            "subconjuntos_factibles": (
+                exact["subconjuntos_factibles"] if exact is not None else None
+            ),
             "bitacora_completa_incluida": include_trace,
+            "referencia_omitida_por_tamano": exact is None,
         },
     }
 
@@ -325,6 +344,7 @@ def seleccion_cobertura_voraz(
     prior_allocations: dict[str, int],
 ) -> dict[str, Any]:
     """Escoge hasta k nodos disponibles por máxima cobertura marginal."""
+    # available_ids ya excluye los nodos fallidos de esta ronda.
     available = [node for node in nodes if node["id"] in available_ids]
     selected = []
     covered: set[str] = set()
@@ -369,7 +389,70 @@ def seleccion_cobertura_voraz(
         if utility_marginal is not None:
             trace_item["ganancia_marginal_utilidad_ruido"] = utility_marginal
         trace.append(trace_item)
-    return {"nodos": selected, "traza": trace, "cobertura": len(covered)}
+
+    def medir_cobertura(grupo: list[dict[str, Any]]) -> int:
+        # Para esta selección, la utilidad comparada es la cantidad de
+        # elementos distintos cubiertos, no la utilidad de ruido de las tablas.
+        elementos: set[str] = set()
+        for nodo in grupo:
+            elementos.update(nodo["cubre"])
+        return len(elementos)
+
+    intercambios_evaluados = 0
+    intercambios_aceptados = 0
+    while selected and available:
+        coverage_before = medir_cobertura(selected)
+        intercambio = None
+
+        # Prueba sustituir un seleccionado por cada candidato no fallido.
+        # Se acepta el primer intercambio que aumente estrictamente la cobertura.
+        for selected_index, removed_node in enumerate(selected):
+            for added_node in available:
+                intercambios_evaluados += 1
+                candidate = selected.copy()
+                candidate[selected_index] = added_node
+                candidate_coverage = medir_cobertura(candidate)
+                if candidate_coverage > coverage_before:
+                    intercambio = (
+                        removed_node,
+                        added_node,
+                        candidate,
+                        candidate_coverage,
+                    )
+                    break
+            if intercambio is not None:
+                break
+
+        if intercambio is None:
+            # Se revisaron todos los pares y ninguno mejoró la cobertura.
+            break
+
+        removed_node, added_node, selected, new_coverage = intercambio
+        # Mantiene el cupo fijo: sale el nodo reemplazado y vuelve a ser candidato.
+        available.remove(added_node)
+        available.append(removed_node)
+        intercambios_aceptados += 1
+        trace.append(
+            {
+                "paso": len(trace) + 1,
+                "nodo_sacado": removed_node["id"],
+                "nodo_agregado": added_node["id"],
+                "cobertura_antes": coverage_before,
+                "cobertura_acumulada": new_coverage,
+                "criterio": "intercambio_local_mejora_estricta",
+            }
+        )
+
+    covered.clear()
+    for node in selected:
+        covered.update(node["cubre"])
+    return {
+        "nodos": selected,
+        "traza": trace,
+        "cobertura": len(covered),
+        "intercambios_evaluados": intercambios_evaluados,
+        "intercambios_aceptados": intercambios_aceptados,
+    }
 
 
 def repartir_ronda_voraz(
@@ -573,6 +656,8 @@ def ejecutar_politica_rondas(
                 "nodos_fallidos": sorted(failed_ids),
                 "seleccion": [node["id"] for node in selection["nodos"]],
                 "traza_seleccion": selection["traza"],
+                "intercambios_evaluados": selection["intercambios_evaluados"],
+                "intercambios_aceptados": selection["intercambios_aceptados"],
                 "asignacion": allocation["asignacion"],
                 "unidades_gastadas": allocation["gastado"],
                 "presupuesto_restante_transferido": remaining_budget,
@@ -704,6 +789,76 @@ def utilidad_competencia(
     return total
 
 
+def mejorar_asignacion_por_intercambio_vecinal(
+    nodos: list[dict[str, Any]],
+    aristas: list[dict[str, str]],
+    asignacion_inicial: dict[str, int],
+    evaluar_utilidad: Callable[[dict[str, int]], float],
+) -> dict[str, Any]:
+    """Ajusta un reparto ya construido moviendo unidades entre vecinos.
+
+    Acepta la primera transferencia factible que mejora la utilidad y repite
+    hasta que no encuentre ninguna. Este ajuste se ejecuta después del reparto
+    voraz completo; no forma parte del ciclo que elige cada siguiente unidad.
+    """
+    topes = {
+        nodo["id"]: nodo["presupuesto_total_nodo"]
+        for nodo in nodos
+    }
+    asignacion = asignacion_inicial.copy()
+    traza = []
+    movimientos_factibles_evaluados = 0
+
+    while True:
+        utilidad_antes = evaluar_utilidad(asignacion)
+        movimiento = None
+
+        for arista in aristas:
+            # Se prueban las dos direcciones porque las aristas son no dirigidas.
+            for origen, destino in (
+                (arista["u"], arista["v"]),
+                (arista["v"], arista["u"]),
+            ):
+                # El origen debe tener una unidad y el destino debe tener espacio.
+                if asignacion[origen] == 0 or asignacion[destino] >= topes[destino]:
+                    continue
+                movimientos_factibles_evaluados += 1
+                # La copia permite evaluar el cambio sin alterar el reparto actual.
+                candidata = asignacion.copy()
+                candidata[origen] -= 1
+                candidata[destino] += 1
+                utilidad_candidata = evaluar_utilidad(candidata)
+                if utilidad_candidata > utilidad_antes + 1e-12:
+                    movimiento = (origen, destino, candidata, utilidad_candidata)
+                    break
+            if movimiento is not None:
+                break
+
+        if movimiento is None:
+            # Ninguna transferencia vecinal factible aumentó la utilidad.
+            break
+
+        origen, destino, asignacion, utilidad_despues = movimiento
+        traza.append(
+            {
+                "paso": len(traza) + 1,
+                "nodo_origen": origen,
+                "nodo_destino": destino,
+                "utilidad_antes": utilidad_antes,
+                "utilidad_despues": utilidad_despues,
+                "asignacion": asignacion.copy(),
+            }
+        )
+
+    return {
+        "asignacion": asignacion,
+        "utilidad": evaluar_utilidad(asignacion),
+        "traza": traza,
+        "intercambios_realizados": len(traza),
+        "movimientos_factibles_evaluados": movimientos_factibles_evaluados,
+    }
+
+
 def asignacion_aditiva_exacta(
     nodes: list[dict[str, Any]],
     budget: int,
@@ -809,15 +964,28 @@ def resolver_modelo_aditivo(caso: dict[str, Any]) -> dict[str, Any]:
     start = time.perf_counter()
     exact = asignacion_aditiva_exacta(nodes, budget, degrees, h, gamma)
     exact_seconds = time.perf_counter() - start
+    start = time.perf_counter()
+    # Se mejora el reparto voraz ya completo; no se modifica su cola por unidad.
+    local_search = mejorar_asignacion_por_intercambio_vecinal(
+        nodes,
+        caso["grafo"],
+        greedy["asignacion"],
+        lambda asignacion: utilidad_aditiva(
+            nodes, asignacion, degrees, h, gamma
+        ),
+    )
+    local_search_seconds = time.perf_counter() - start
     return {
         "variante": "grafo aditivo",
         "modelo_propuesto": "U(x)=sum_i u_i(x_i)+gamma*sum_(i,j) (h(x_i)+h(x_j)); equivalente a sum_i[u_i(x_i)+gamma*grado(i)*h(x_i)].",
         "voraz": greedy,
+        "heuristica_regla_1_intercambio_vecinal": local_search,
         "optimo_dp": exact,
         "razon_voraz_vs_optimo": round(greedy["utilidad"] / exact["utilidad"], 6)
         if exact["utilidad"]
         else 1.0,
         "tiempo_voraz_segundos": round(greedy_seconds, 9),
+        "tiempo_intercambio_vecinal_segundos": round(local_search_seconds, 9),
         "tiempo_dp_segundos": round(exact_seconds, 9),
     }
 
@@ -929,34 +1097,56 @@ def resolver_modelo_competencia(caso: dict[str, Any]) -> dict[str, Any]:
     greedy_value = utilidad_competencia(nodes, edges, allocation, gamma)
 
     start = time.perf_counter()
-    heuristic = asignacion_competencia_por_haz(nodes, edges, budget, gamma)
-    heuristic_seconds = time.perf_counter() - start
+    # El intercambio vecinal es un refinamiento posterior a asignar las B unidades.
+    local_search = mejorar_asignacion_por_intercambio_vecinal(
+        nodes,
+        edges,
+        allocation,
+        lambda asignacion: utilidad_competencia(
+            nodes, edges, asignacion, gamma
+        ),
+    )
+    local_search_seconds = time.perf_counter() - start
 
-    start = time.perf_counter()
-    optimal_value = -math.inf
+    heuristic = None
+    heuristic_seconds = None
+    if len(nodes) <= MAX_EXACT_GRAPH_NODES:
+        start = time.perf_counter()
+        heuristic = asignacion_competencia_por_haz(nodes, edges, budget, gamma)
+        heuristic_seconds = time.perf_counter() - start
+
+    optimal_value = None
     optimal_allocation = None
-    feasible_count = 0
-    for candidate in iterar_asignaciones(nodes, budget):
-        feasible_count += 1
-        value = utilidad_competencia(nodes, edges, candidate, gamma)
-        candidate_tie_break = tuple(-candidate[node["id"]] for node in nodes)
-        current_tie_break = (
-            tuple(-optimal_allocation[node["id"]] for node in nodes)
-            if optimal_allocation is not None
-            else None
-        )
-        if value > optimal_value or (
-            math.isclose(value, optimal_value)
-            and (
-                current_tie_break is None
-                or candidate_tie_break > current_tie_break
+    feasible_count = None
+    exact_seconds = None
+    if len(nodes) <= MAX_EXACT_GRAPH_NODES:
+        start = time.perf_counter()
+        optimal_value = -math.inf
+        feasible_count = 0
+        for candidate in iterar_asignaciones(nodes, budget):
+            feasible_count += 1
+            value = utilidad_competencia(nodes, edges, candidate, gamma)
+            candidate_tie_break = tuple(-candidate[node["id"]] for node in nodes)
+            current_tie_break = (
+                tuple(-optimal_allocation[node["id"]] for node in nodes)
+                if optimal_allocation is not None
+                else None
             )
-        ):
-            optimal_value = value
-            optimal_allocation = candidate
-    if optimal_allocation is None:
-        raise ValueError("No existe una asignación que use exactamente el presupuesto.")
-    exact_seconds = time.perf_counter() - start
+            if value > optimal_value or (
+                math.isclose(value, optimal_value)
+                and (
+                    current_tie_break is None
+                    or candidate_tie_break > current_tie_break
+                )
+            ):
+                optimal_value = value
+                optimal_allocation = candidate
+        if optimal_allocation is None:
+            raise ValueError(
+                "No existe una asignación que use exactamente el presupuesto."
+            )
+        exact_seconds = time.perf_counter() - start
+
     return {
         "variante": "grafo con competencia",
         "modelo_propuesto": "U(x)=sum_i u_i(x_i)-gamma*sum_(i,j) u_i(x_i)*u_j(x_j).",
@@ -966,18 +1156,37 @@ def resolver_modelo_competencia(caso: dict[str, Any]) -> dict[str, Any]:
             "traza": greedy_trace,
         },
         "heuristica_propuesta_busqueda_por_haz": heuristic,
+        "heuristica_regla_1_intercambio_vecinal": local_search,
         "heuristica_alcanza_optimo": math.isclose(
             heuristic["utilidad"], optimal_value
+        ) if heuristic is not None and optimal_value is not None else None,
+        "optimo_exacto_referencia": (
+            {
+                "asignacion": optimal_allocation,
+                "utilidad": optimal_value,
+                "asignaciones_factibles_evaluadas": feasible_count,
+            }
+            if optimal_allocation is not None
+            else None
         ),
-        "optimo_exacto_referencia": {
-            "asignacion": optimal_allocation,
-            "utilidad": optimal_value,
-            "asignaciones_factibles_evaluadas": feasible_count,
-        },
-        "voraz_alcanza_optimo": math.isclose(greedy_value, optimal_value),
+        "referencia_exacta_omitida_por_tamano": optimal_allocation is None,
+        "voraz_alcanza_optimo": (
+            math.isclose(greedy_value, optimal_value)
+            if optimal_value is not None
+            else None
+        ),
         "tiempo_voraz_segundos": round(greedy_seconds, 9),
-        "tiempo_heuristica_segundos": round(heuristic_seconds, 9),
-        "tiempo_exacto_segundos": round(exact_seconds, 9),
+        "tiempo_intercambio_vecinal_segundos": round(
+            local_search_seconds, 9
+        ),
+        "tiempo_heuristica_segundos": (
+            round(heuristic_seconds, 9)
+            if heuristic_seconds is not None
+            else None
+        ),
+        "tiempo_exacto_segundos": (
+            round(exact_seconds, 9) if exact_seconds is not None else None
+        ),
     }
 
 
@@ -1008,31 +1217,140 @@ def resolver_archivo(ruta: Path) -> dict[str, Any]:
     raise ValueError(f"No se reconoce el formato de variante en {ruta.name}.")
 
 
+def imprimir_resumen_variante(numero: int, resultado: dict[str, Any]) -> None:
+    """Muestra en consola las selecciones, utilidades y tiempos importantes."""
+    if numero == 1:
+        heuristica = resultado["heuristica"]
+        print("\nVariante 1: costos de participación")
+        print(
+            f"  Subconjunto: {', '.join(heuristica['nodos']) or '(vacío)'}"
+        )
+        print(
+            f"  Cobertura: {heuristica['cobertura']} elementos; "
+            f"costo: {heuristica['costo']} / {resultado['presupuesto']}"
+        )
+        print(
+            f"  Tiempo del voraz: "
+            f"{resultado['tiempo_voraz_segundos']:.6f} s"
+        )
+        if resultado["referencia_exacta_calculada"]:
+            print(
+                f"  Óptimo exacto de referencia: "
+                f"{resultado['optimo_exacto_referencia']['cobertura']}"
+            )
+            print(
+                f"  Razón observada: "
+                f"{resultado['razon_observada_vs_optimo']:.4f}"
+            )
+        else:
+            print(
+                "  Referencia exacta omitida: "
+                f"{resultado['traza_exhaustiva']['subconjuntos_totales']:,} "
+                "subconjuntos; no se reporta razón observada."
+            )
+        return
+
+    if numero == 2:
+        politicas = (
+            ("Voraz", "politica_voraz", "tiempo_voraz_segundos"),
+            ("DP exacta", "politica_exacta_dp", "tiempo_dp_segundos"),
+            (
+                "Gasto uniforme",
+                "politica_gasto_uniforme",
+                "tiempo_gasto_uniforme_segundos",
+            ),
+            (
+                "Gasto concentrado",
+                "politica_gasto_concentrado",
+                "tiempo_gasto_concentrado_segundos",
+            ),
+        )
+        print("\nVariante 2: rondas con fallas")
+        for etiqueta, clave, clave_tiempo in politicas:
+            politica = resultado[clave]
+            rondas = politica["rondas"]
+            utilidad_final = (
+                rondas[-1]["utilidad_total_acumulada"] if rondas else 0
+            )
+            print(
+                f"  {etiqueta}: utilidad final={utilidad_final}; "
+                f"saldo={politica['presupuesto_no_gastado_final']}; "
+                f"tiempo={resultado[clave_tiempo]:.6f} s"
+            )
+            for ronda in rondas:
+                print(
+                    f"    Ronda {ronda['ronda']}: "
+                    f"nodos={','.join(ronda['seleccion']) or '(ninguno)'}; "
+                    f"fallas={len(ronda['nodos_fallidos'])}; "
+                    f"intercambios={ronda['intercambios_aceptados']}/"
+                    f"{ronda['intercambios_evaluados']}; "
+                    f"gasto={ronda['unidades_gastadas']}; "
+                    f"saldo acumulado={ronda['presupuesto_restante_transferido']}"
+                )
+        return
+
+    if numero == 3:
+        print("\nVariante 3: grafo e intercambios entre vecinos")
+        for clave, etiqueta in (
+            ("aditivo", "Aditivo"),
+            ("competencia", "Competencia"),
+        ):
+            modelo = resultado[clave]
+            local = modelo["heuristica_regla_1_intercambio_vecinal"]
+            nodos_con_presupuesto = {
+                nodo: cantidad
+                for nodo, cantidad in local["asignacion"].items()
+                if cantidad
+            }
+            print(
+                f"  {etiqueta}: utilidad={local['utilidad']}; "
+                f"intercambios={local['intercambios_realizados']}; "
+                f"movimientos factibles evaluados="
+                f"{local['movimientos_factibles_evaluados']}; "
+                f"tiempo={modelo['tiempo_intercambio_vecinal_segundos']:.6f} s; "
+                f"asignación={nodos_con_presupuesto}"
+            )
+            if modelo.get("referencia_exacta_omitida_por_tamano"):
+                print("    Referencia exacta omitida por tamaño de instancia.")
+            if modelo.get("optimo_dp") is not None:
+                print(
+                    f"    DP aditiva: utilidad={modelo['optimo_dp']['utilidad']}"
+                )
+
+
 def main() -> None:
-    project_dir = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(
         description="Ejecuta las variantes G2 y guarda resultados con trazas."
     )
     parser.add_argument(
         "--entrada-dir",
         type=Path,
-        default=project_dir / "data",
+        default=Path("docs/g2"),
         help="Carpeta que contiene variante_1.json, variante_2.json y variante_3.json.",
     )
     parser.add_argument(
         "--salida-dir",
         type=Path,
-        default=project_dir / "resultados" / "variantes",
+        default=Path("resultados_g2"),
         help="Carpeta donde se escribirán los resultados JSON.",
+    )
+    parser.add_argument(
+        "--variantes",
+        nargs="+",
+        type=int,
+        choices=(1, 2, 3),
+        default=(1, 2, 3),
+        help="Números de las variantes que se ejecutarán; por defecto, todas.",
     )
     arguments = parser.parse_args()
     arguments.salida_dir.mkdir(parents=True, exist_ok=True)
 
     all_results = {}
-    for index in range(1, 4):
+    for index in dict.fromkeys(arguments.variantes):
         filename = f"variante_{index}.json"
         result = resolver_archivo(arguments.entrada_dir / filename)
         all_results[filename] = result
+        imprimir_resumen_variante(index, result)
         destination = arguments.salida_dir / f"resultado_variante_{index}.json"
         destination.write_text(
             json.dumps(result, ensure_ascii=False, indent=2) + "\n",

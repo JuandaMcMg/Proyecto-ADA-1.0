@@ -1,0 +1,636 @@
+{
+  "caso": "variante_1",
+  "parametros": {
+    "variante": "costos_participacion",
+    "numero_nodos": 50,
+    "presupuesto_participacion_W": 50,
+    "f": "cardinalidad de la unión de cubre"
+  },
+  "nodos": [
+    {
+      "id": "N01",
+      "costo_participacion": 5,
+      "cubre": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6"
+      ]
+    },
+    {
+      "id": "N02",
+      "costo_participacion": 5,
+      "cubre": [
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12"
+      ]
+    },
+    {
+      "id": "N03",
+      "costo_participacion": 4,
+      "cubre": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e7",
+        "e8",
+        "e9",
+        "e10"
+      ]
+    },
+    {
+      "id": "N04",
+      "costo_participacion": 7,
+      "cubre": [
+        "e5",
+        "e6",
+        "e11",
+        "e12"
+      ]
+    },
+    {
+      "id": "N05",
+      "costo_participacion": 6,
+      "cubre": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e8",
+        "e9",
+        "e10"
+      ]
+    },
+    {
+      "id": "N06",
+      "costo_participacion": 6,
+      "cubre": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e6",
+        "e8",
+        "e13",
+        "e43"
+      ]
+    },
+    {
+      "id": "N07",
+      "costo_participacion": 6,
+      "cubre": [
+        "e4",
+        "e6",
+        "e9",
+        "e10",
+        "e11",
+        "e15"
+      ]
+    },
+    {
+      "id": "N08",
+      "costo_participacion": 12,
+      "cubre": [
+        "e1",
+        "e3",
+        "e5",
+        "e7",
+        "e8",
+        "e10",
+        "e12",
+        "e25"
+      ]
+    },
+    {
+      "id": "N09",
+      "costo_participacion": 8,
+      "cubre": [
+        "e3",
+        "e5",
+        "e10",
+        "e46"
+      ]
+    },
+    {
+      "id": "N10",
+      "costo_participacion": 11,
+      "cubre": [
+        "e1",
+        "e2",
+        "e4",
+        "e5",
+        "e6",
+        "e9",
+        "e10",
+        "e38",
+        "e52"
+      ]
+    },
+    {
+      "id": "N11",
+      "costo_participacion": 5,
+      "cubre": [
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18"
+      ]
+    },
+    {
+      "id": "N12",
+      "costo_participacion": 5,
+      "cubre": [
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24"
+      ]
+    },
+    {
+      "id": "N13",
+      "costo_participacion": 4,
+      "cubre": [
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e19",
+        "e20",
+        "e21",
+        "e22"
+      ]
+    },
+    {
+      "id": "N14",
+      "costo_participacion": 7,
+      "cubre": [
+        "e17",
+        "e18",
+        "e23",
+        "e24"
+      ]
+    },
+    {
+      "id": "N15",
+      "costo_participacion": 6,
+      "cubre": [
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e20",
+        "e21",
+        "e22"
+      ]
+    },
+    {
+      "id": "N16",
+      "costo_participacion": 11,
+      "cubre": [
+        "e13",
+        "e18",
+        "e19",
+        "e20",
+        "e22"
+      ]
+    },
+    {
+      "id": "N17",
+      "costo_participacion": 10,
+      "cubre": [
+        "e16",
+        "e18",
+        "e20",
+        "e22",
+        "e23",
+        "e24",
+        "e34",
+        "e58"
+      ]
+    },
+    {
+      "id": "N18",
+      "costo_participacion": 9,
+      "cubre": [
+        "e13",
+        "e19",
+        "e20",
+        "e23",
+        "e26",
+        "e58"
+      ]
+    },
+    {
+      "id": "N19",
+      "costo_participacion": 6,
+      "cubre": [
+        "e13",
+        "e16",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e35",
+        "e46"
+      ]
+    },
+    {
+      "id": "N20",
+      "costo_participacion": 9,
+      "cubre": [
+        "e8",
+        "e14",
+        "e15",
+        "e19",
+        "e20",
+        "e23",
+        "e24",
+        "e43"
+      ]
+    },
+    {
+      "id": "N21",
+      "costo_participacion": 5,
+      "cubre": [
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30"
+      ]
+    },
+    {
+      "id": "N22",
+      "costo_participacion": 5,
+      "cubre": [
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36"
+      ]
+    },
+    {
+      "id": "N23",
+      "costo_participacion": 4,
+      "cubre": [
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e31",
+        "e32",
+        "e33",
+        "e34"
+      ]
+    },
+    {
+      "id": "N24",
+      "costo_participacion": 7,
+      "cubre": [
+        "e29",
+        "e30",
+        "e35",
+        "e36"
+      ]
+    },
+    {
+      "id": "N25",
+      "costo_participacion": 6,
+      "cubre": [
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e32",
+        "e33",
+        "e34"
+      ]
+    },
+    {
+      "id": "N26",
+      "costo_participacion": 7,
+      "cubre": [
+        "e4",
+        "e28",
+        "e30",
+        "e31",
+        "e33",
+        "e34",
+        "e36"
+      ]
+    },
+    {
+      "id": "N27",
+      "costo_participacion": 11,
+      "cubre": [
+        "e14",
+        "e16",
+        "e25",
+        "e28",
+        "e31"
+      ]
+    },
+    {
+      "id": "N28",
+      "costo_participacion": 11,
+      "cubre": [
+        "e1",
+        "e25",
+        "e29",
+        "e30",
+        "e34",
+        "e36"
+      ]
+    },
+    {
+      "id": "N29",
+      "costo_participacion": 11,
+      "cubre": [
+        "e1",
+        "e13",
+        "e26",
+        "e27",
+        "e29"
+      ]
+    },
+    {
+      "id": "N30",
+      "costo_participacion": 12,
+      "cubre": [
+        "e27",
+        "e28",
+        "e29",
+        "e32",
+        "e33",
+        "e35",
+        "e38",
+        "e59"
+      ]
+    },
+    {
+      "id": "N31",
+      "costo_participacion": 5,
+      "cubre": [
+        "e37",
+        "e38",
+        "e39",
+        "e40",
+        "e41",
+        "e42"
+      ]
+    },
+    {
+      "id": "N32",
+      "costo_participacion": 5,
+      "cubre": [
+        "e43",
+        "e44",
+        "e45",
+        "e46",
+        "e47",
+        "e48"
+      ]
+    },
+    {
+      "id": "N33",
+      "costo_participacion": 4,
+      "cubre": [
+        "e37",
+        "e38",
+        "e39",
+        "e40",
+        "e43",
+        "e44",
+        "e45",
+        "e46"
+      ]
+    },
+    {
+      "id": "N34",
+      "costo_participacion": 7,
+      "cubre": [
+        "e41",
+        "e42",
+        "e47",
+        "e48"
+      ]
+    },
+    {
+      "id": "N35",
+      "costo_participacion": 6,
+      "cubre": [
+        "e37",
+        "e38",
+        "e39",
+        "e40",
+        "e41",
+        "e44",
+        "e45",
+        "e46"
+      ]
+    },
+    {
+      "id": "N36",
+      "costo_participacion": 7,
+      "cubre": [
+        "e7",
+        "e21",
+        "e37",
+        "e40",
+        "e43",
+        "e44",
+        "e45",
+        "e46"
+      ]
+    },
+    {
+      "id": "N37",
+      "costo_participacion": 9,
+      "cubre": [
+        "e18",
+        "e37",
+        "e38",
+        "e42",
+        "e43",
+        "e45",
+        "e48"
+      ]
+    },
+    {
+      "id": "N38",
+      "costo_participacion": 7,
+      "cubre": [
+        "e42",
+        "e44",
+        "e45",
+        "e46",
+        "e50",
+        "e55"
+      ]
+    },
+    {
+      "id": "N39",
+      "costo_participacion": 7,
+      "cubre": [
+        "e37",
+        "e39",
+        "e41",
+        "e42",
+        "e44",
+        "e45",
+        "e46",
+        "e47"
+      ]
+    },
+    {
+      "id": "N40",
+      "costo_participacion": 12,
+      "cubre": [
+        "e18",
+        "e37",
+        "e39",
+        "e46",
+        "e48"
+      ]
+    },
+    {
+      "id": "N41",
+      "costo_participacion": 5,
+      "cubre": [
+        "e49",
+        "e50",
+        "e51",
+        "e52",
+        "e53",
+        "e54"
+      ]
+    },
+    {
+      "id": "N42",
+      "costo_participacion": 5,
+      "cubre": [
+        "e55",
+        "e56",
+        "e57",
+        "e58",
+        "e59",
+        "e60"
+      ]
+    },
+    {
+      "id": "N43",
+      "costo_participacion": 4,
+      "cubre": [
+        "e49",
+        "e50",
+        "e51",
+        "e52",
+        "e55",
+        "e56",
+        "e57",
+        "e58"
+      ]
+    },
+    {
+      "id": "N44",
+      "costo_participacion": 7,
+      "cubre": [
+        "e53",
+        "e54",
+        "e59",
+        "e60"
+      ]
+    },
+    {
+      "id": "N45",
+      "costo_participacion": 6,
+      "cubre": [
+        "e49",
+        "e50",
+        "e51",
+        "e52",
+        "e53",
+        "e56",
+        "e57",
+        "e58"
+      ]
+    },
+    {
+      "id": "N46",
+      "costo_participacion": 12,
+      "cubre": [
+        "e21",
+        "e37",
+        "e51",
+        "e52",
+        "e53",
+        "e58",
+        "e59"
+      ]
+    },
+    {
+      "id": "N47",
+      "costo_participacion": 6,
+      "cubre": [
+        "e3",
+        "e54",
+        "e56",
+        "e59"
+      ]
+    },
+    {
+      "id": "N48",
+      "costo_participacion": 12,
+      "cubre": [
+        "e2",
+        "e25",
+        "e52",
+        "e56",
+        "e58"
+      ]
+    },
+    {
+      "id": "N49",
+      "costo_participacion": 8,
+      "cubre": [
+        "e4",
+        "e32",
+        "e52",
+        "e55",
+        "e60"
+      ]
+    },
+    {
+      "id": "N50",
+      "costo_participacion": 6,
+      "cubre": [
+        "e47",
+        "e50",
+        "e51",
+        "e52",
+        "e53",
+        "e54",
+        "e55",
+        "e57",
+        "e58"
+      ]
+    }
+  ]
+}
